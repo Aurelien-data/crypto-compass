@@ -12,7 +12,7 @@ Des indicateurs lisibles, des couleurs qui disent l'essentiel, et chaque crypto 
 - Explique chaque indicateur et chaque catégorie en français simple, avec des sources officielles.
 
 <!-- Ajouter 3 captures : docs/images/vue-marche.png, fiche.png, categories.png -->
-![Vue marché](vue-marche.png)
+![Vue marché](docs/images/vue-marche.png)
 
 ## Pourquoi ce projet
 
