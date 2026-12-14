@@ -3,7 +3,7 @@
 **Comparateur de cryptos pédagogique, en français, pour débutants.**
 Des indicateurs lisibles, des couleurs qui disent l'essentiel, et chaque crypto comparée à Bitcoin. Aucun conseil en investissement.
 
-> Statut : MVP fonctionnel, en phase de test. Application Streamlit, données publiques, sans clé API.
+> Statut : MVP fonctionnel, en phase de test. Application Streamlit, données publiques, sans clé API. Dépôt de présentation : le code n'est pas publié.
 
 ## En trois lignes
 
@@ -11,7 +11,6 @@ Des indicateurs lisibles, des couleurs qui disent l'essentiel, et chaque crypto 
 - Met en avant un indicateur central : la **performance face à BTC** à 30, 90 et 180 jours.
 - Explique chaque indicateur et chaque catégorie en français simple, avec des sources officielles.
 
-<!-- Ajouter 3 captures : docs/images/vue-marche.png, fiche.png, categories.png -->
 ![Vue marché](docs/images/vue-marche.png)
 
 ## Pourquoi ce projet
@@ -36,8 +35,8 @@ Détails supplémentaires : zones d'achat et de vente tracées à la main, droit
 
 ## Choix de conception
 
-- **Une source unique pour le catalogue.** Un fichier `cryptos.csv` (symbole, nom, écosystème, catégorie, commentaire) pilote les filtres, les tableaux et l'écran des catégories. Fichier absent ou mal formé : message clair et liste de secours, jamais de plantage.
-- **Un code couleur unique.** Vert favorable, orange neutre, rouge défavorable, défini à un seul endroit (`colors.py`) et appliqué partout.
+- **Une source unique pour le catalogue.** Un fichier CSV (symbole, nom, écosystème, catégorie, commentaire) pilote les filtres, les tableaux et l'écran des catégories. Fichier absent ou mal formé : message clair et liste de secours, jamais de plantage.
+- **Un code couleur unique.** Vert favorable, orange neutre, rouge défavorable, défini à un seul endroit et appliqué partout.
 - **Un mode démo explicite.** Si les données ne sont pas joignables, des données simulées prennent le relais sous un bandeau rouge « MODE DÉMO ».
 - **Un cache local.** Base SQLite : premier lancement complet, puis seules les nouvelles bougies sont demandées.
 - **Une pédagogie sourcée.** Les textes sur les catégories citent la documentation des projets, les autorités de régulation (AMF, ESMA, SEC) ou, à défaut, une référence marquée comme telle.
@@ -53,27 +52,15 @@ Python, Streamlit, Plotly, pandas, NumPy, SQLite, pytest.
 | Indice Fear & Greed | Alternative.me |
 | Dominance de BTC | CoinGecko (endpoint public) |
 
-## Organisation du code
+## Architecture
 
-- `app.py` : écrans et navigation
-- `data.py`, `store.py`, `fundamentals.py` : chargement, cache SQLite, fiches projet
-- `indicators.py`, `signals.py`, `pivots.py` : calculs et lectures
-- `assets.py`, `cryptos.csv`, `categories_info.py` : catalogue et contenu pédagogique
-- `colors.py`, `charts.py`, `learn.py` : couleurs, graphiques, fiches d'apprentissage
-- `tests/` : tests unitaires et tests de chaque écran
+Le code est privé. Voici comment l'application est organisée :
 
-Environ 4 000 lignes de Python et 170 tests automatisés (formules, chargeur de catalogue, données simulées, écrans).
-
-## Lancer le projet
-
-```bash
-python -m venv .venv
-# Windows : .venv\Scripts\activate    macOS / Linux : source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-Le navigateur s'ouvre sur http://localhost:8501. Tests : `python -m pytest`.
+- **Données** : chargement des bougies depuis les API publiques, avec un cache local SQLite et un mode démo si les sources ne répondent pas.
+- **Catalogue** : un fichier unique décrit les cryptos suivies (nom, écosystème, catégorie, commentaire) et alimente filtres, tableaux et écran pédagogique.
+- **Calculs** : indicateurs techniques (moyennes mobiles, RSI, MACD, Bollinger, force relative face à BTC), structure de marché et lectures en français.
+- **Interface** : écrans Streamlit, graphiques Plotly et code couleur centralisé.
+- **Qualité** : environ 4 000 lignes de Python et 170 tests automatisés (formules, chargeur de catalogue, données simulées, écrans).
 
 ## Limites et prochaines étapes
 
@@ -94,8 +81,8 @@ Crypto Compass est un outil pédagogique. Il ne constitue ni un conseil en inves
 ## Auteur
 
 Aurélien Prat, fondateur d'APBI : consultant BI freelance (Power BI, Microsoft Fabric, SQL, Python).
-Site APBI : [(https://aurelien-data.github.io/)] · LinkedIn : [(https://linkedin.com/in/aurelien-prat)]
+Site APBI : [à compléter] · LinkedIn : [à compléter]
 
 ## Licence
 
-Tous droits réservés © Aurélien Prat / APBI. Le code est visible à titre de démonstration ; toute réutilisation ou redistribution nécessite une autorisation écrite.
+Tous droits réservés © Aurélien Prat / APBI. Ce dépôt présente le projet ; le code source n'est pas publié. Toute reproduction ou réutilisation nécessite une autorisation écrite.
